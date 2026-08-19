@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="DataLab Escola de Futuro — laboratório didático de Ciência de Dados">
+<title>DataLab | Escola de Futuro</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--text:#152033;--muted:#667085;--line:#e4e9f0;--blue:#2557e8;--blue2:#183ca5;--green:#16845a;--red:#c83345;--shadow:0 14px 36px #15203312;--r:18px}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);background:radial-gradient(circle at 85% -10%,#2557e81a,transparent 35%),var(--bg)}
+button,input,select{font:inherit}.top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:14px 5vw;background:#ffffffeb;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.brand{display:flex;gap:12px;align-items:center}.mark{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--blue);color:white;font-weight:900}.brand b,.brand small{display:block}.brand small{color:var(--muted);margin-top:2px}
+.actions,.toolbar{display:flex;gap:9px;align-items:center}.btn{border:1px solid transparent;border-radius:10px;padding:10px 14px;font-weight:750;cursor:pointer}.primary{background:var(--blue);color:white}.primary:hover{background:var(--blue2)}.ghost{background:white;border-color:var(--line)}.secondary{background:#eaf0ff;color:#2045ad}.full{width:100%}
+main{width:min(1400px,90vw);margin:auto;padding:38px 0}.hero{display:flex;justify-content:space-between;align-items:end;gap:30px;padding:18px 0 30px}.eyebrow{font-size:11px;font-weight:900;letter-spacing:.13em;color:var(--blue)}h1{font-size:clamp(34px,5vw,58px);line-height:1;letter-spacing:-.05em;margin:8px 0 12px;max-width:750px}.hero p{max-width:700px;color:var(--muted);line-height:1.65;font-size:16px}.tags{display:flex;flex-wrap:wrap;gap:7px;justify-content:flex-end}.tag{background:white;border:1px solid var(--line);border-radius:999px;padding:7px 10px;color:var(--muted);font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}.stat,.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}.stat{padding:19px}.stat span,.stat small{display:block;color:var(--muted)}.stat strong{display:block;font-size:30px;margin:7px 0 3px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px}.panel{padding:21px}.ph{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:18px}.ph h2{margin:5px 0 0;font-size:20px}.search{width:min(280px,30vw);border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:none}.search:focus,input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2557e81a;outline:none}
+.table{overflow:auto}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:13px 9px;border-bottom:1px solid var(--line);white-space:nowrap}th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}td{font-size:14px}.badge{background:#eef2f7;padding:5px 9px;border-radius:999px;font-size:12px}.mini{padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:white;cursor:pointer}.danger{color:var(--red)}.muted{color:var(--muted);font-size:14px;line-height:1.55}.box{margin-top:15px;padding:12px;border-radius:12px;background:#f7f9fc;display:flex;gap:10px}.icon{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:#dff5eb;color:var(--green);font-weight:900;flex:none}
+.file{display:block;text-align:center;border:1px dashed #b8c3d3;border-radius:10px;padding:11px;cursor:pointer;font-weight:750}.file input{display:none}
+.msg{margin-bottom:13px;padding:10px 12px;border-radius:10px;background:#fff1f3;color:var(--red);border:1px solid #ffd5da}.ok{background:#effaf5!important;color:#16724f!important;border-color:#c9eedf!important}
+footer{width:min(1400px,90vw);margin:0 auto 35px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between}
+dialog{width:min(620px,92vw);border:0;border-radius:20px;padding:0;box-shadow:0 30px 80px #0004}dialog::backdrop{background:#0d172a88;backdrop-filter:blur(4px)}form{padding:23px}.dh{display:flex;justify-content:space-between;margin-bottom:20px}.dh h2{margin:5px 0}.x{border:0;background:transparent;font-size:27px;cursor:pointer;color:var(--muted)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}label{display:grid;gap:6px;font-size:13px;font-weight:750}label input,label select{padding:10px;border:1px solid var(--line);border-radius:10px}.da{display:flex;justify-content:end;gap:9px;margin-top:22px}
+@media(max-width:950px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.hero{flex-direction:column;align-items:start}.tags{justify-content:start}}
+@media(max-width:650px){.top{align-items:start;flex-direction:column}.top .actions{width:100%}.top .btn{flex:1}.ph{flex-direction:column;align-items:stretch}.toolbar{flex-direction:column}.search{width:100%}.grid{grid-template-columns:1fr}footer{flex-direction:column;gap:8px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><div class="mark">DF</div><div><b>DataLab</b><small>Escola de Futuro · Ciência de Dados</small></div></div>
+  <div class="actions"><button class="btn ghost" id="refresh">Atualizar</button><button class="btn primary" id="export">Exportar CSV</button></div>
+</header>
+
+<main>
+<section class="hero">
+  <div><span class="eyebrow">LABORATÓRIO DIDÁTICO</span><h1>Inclusão, tratamento e leitura de dados.</h1><p>Projeto acadêmico em um único arquivo para praticar HTML, CSS, JavaScript, API, validação, CSV e conceitos de tratamento de dados.</p></div>
+  <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Python*</span><span class="tag">TypeScript*</span></div>
+</section>
+
+<section class="stats">
+  <article class="stat"><span>Total</span><strong id="total">0</strong><small>registros</small></article>
+  <article class="stat"><span>Média</span><strong id="avg">0,00</strong><small>nota média</small></article>
+  <article class="stat"><span>Maior nota</span><strong id="max">0,00</strong><small>melhor resultado</small></article>
+  <article class="stat"><span>Qualidade</span><strong id="quality">—</strong><small>último tratamento</small></article>
+</section>
+
+<section class="layout">
+<div class="panel">
+  <div class="ph"><div><span class="eyebrow">DADOS</span><h2>Registros da turma</h2></div><div class="toolbar"><input class="search" id="search" placeholder="Buscar nome ou cidade"><button class="btn primary" id="new">+ Novo registro</button></div></div>
+  <div id="msg" class="msg" hidden></div>
+  <div class="table"><table><thead><tr><th>Nome</th><th>Idade</th><th>Cidade</th><th>Nota</th><th>Status</th><th>Ações</th></tr></thead><tbody id="tbody"></tbody></table></div>
+</div>
+
+<aside>
+<div class="panel">
+  <div class="ph"><div><span class="eyebrow">TRATAMENTO</span><h2>Qualidade dos dados</h2></div></div>
+  <p class="muted">A rotina verifica campos obrigatórios, idade, nota e normaliza textos. Nesta versão de arquivo único, o tratamento é executado em JavaScript no navegador.</p>
+  <button class="btn secondary full" id="treat">Executar tratamento</button>
+  <div class="box" id="qualityBox"><span class="icon">✓</span><div><b>Aguardando análise</b><small class="muted">Execute o tratamento para verificar os registros.</small></div></div>
+</div>
+<div class="panel" style="margin-top:18px">
+  <div class="ph"><div><span class="eyebrow">IMPORTAÇÃO</span><h2>CSV</h2></div></div>
+  <p class="muted">Colunas: nome,idade,cidade,nota,status</p>
+  <label class="file">Selecionar CSV<input id="csv" type="file" accept=".csv,text/csv"></label>
+</div>
+</aside>
+</section>
+</main>
+
+<footer><span>DataLab · projeto educacional</span><span>* Python e TypeScript ficam como próximas etapas do estudo.</span></footer>
+
+<dialog id="dialog">
+<form id="form">
+  <div class="dh"><div><span class="eyebrow">CADASTRO</span><h2 id="title">Novo registro</h2></div><button type="button" class="x" id="close">×</button></div>
+  <input type="hidden" id="id">
+  <div class="grid">
+    <label>Nome<input id="nome" maxlength="100" required></label>
+    <label>Idade<input id="idade" type="number" min="0" max="120" required></label>
+    <label>Cidade<input id="cidade" maxlength="80" required></label>
+    <label>Nota<input id="nota" type="number" min="0" max="10" step=".01" required></label>
+    <label>Status<select id="status"><option>Ativo</option><option>Concluído</option><option>Inativo</option></select></label>
+  </div>
+  <div class="da"><button type="button" class="btn ghost" id="cancel">Cancelar</button><button class="btn primary">Salvar</button></div>
+</form>
+</dialog>
+
+<script>
+/*
+ DATA LAB — ARQUIVO ÚNICO
+ --------------------------------
+ Esta versão foi propositalmente feita sem frameworks e sem backend externo.
+ Para o aluno estudar:
+ HTML -> interface
+ CSS -> UX/UI
+ JS -> CRUD + tratamento + CSV + estatística
+
+ Para usar Python/TypeScript no Vercel depois:
+ 1. mantenha este arquivo como public/index.html;
+ 2. crie api/quality.py para tratamento;
+ 3. crie api/summary.ts para tipagem/estatística;
+ 4. o front pode chamar esses endpoints via fetch().
+*/
+
+const state={records:[
+{id:1,nome:"Ana Souza",idade:22,cidade:"Brasília",nota:8.7,status:"Ativo"},
+{id:2,nome:"Carlos Lima",idade:27,cidade:"Taguatinga",nota:7.4,status:"Ativo"},
+{id:3,nome:"Marina Alves",idade:31,cidade:"Ceilândia",nota:9.1,status:"Concluído"}
+],editing:null};
+
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#039;");
+
+function render(){
+ const term=$("#search").value.toLowerCase().trim();
+ const rows=state.records.filter(r=>[r.nome,r.cidade,r.status].join(" ").toLowerCase().includes(term));
+ $("#tbody").innerHTML=rows.length?rows.map(r=>`<tr>
+ <td><b>${esc(r.nome)}</b></td><td>${r.idade}</td><td>${esc(r.cidade)}</td>
+ <td>${Number(r.nota).toFixed(2)}</td><td><span class="badge">${esc(r.status)}</span></td>
+ <td><button class="mini" data-edit="${r.id}">Editar</button> <button class="mini danger" data-del="${r.id}">Excluir</button></td>
+ </tr>`).join(""):`<tr><td colspan="6">Nenhum registro encontrado.</td></tr>`;
+ const n=state.records.length, avg=n?state.records.reduce((a,r)=>a+Number(r.nota),0)/n:0, mx=n?Math.max(...state.records.map(r=>Number(r.nota))):0;
+ $("#total").textContent=n;
+ $("#avg").textContent=avg.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
+ $("#max").textContent=mx.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+
+function msg(text,ok=false){
+ const el=$("#msg");el.hidden=false;el.textContent=text;el.className="msg"+(ok?" ok":"");
+ clearTimeout(window.msgTimer);window.msgTimer=setTimeout(()=>el.hidden=true,4000);
+}
+
+function validate(r){
+ const e=[];
+ if(!r.nome.trim())e.push("Nome obrigatório");
+ if(!r.cidade.trim())e.push("Cidade obrigatória");
+ if(!Number.isFinite(r.idade)||r.idade<0||r.idade>120)e.push("Idade inválida");
+ if(!Number.isFinite(r.nota)||r.nota<0||r.nota>10)e.push("Nota deve estar entre 0 e 10");
+ if(!["Ativo","Concluído","Inativo"].includes(r.status))e.push("Status inválido");
+ return e;
+}
+
+function openForm(id=null){
+ state.editing=id;
+ $("#form").reset();
+ if(id){
+   const r=state.records.find(x=>x.id===id);
+   $("#title").textContent="Editar registro";$("#id").value=r.id;$("#nome").value=r.nome;$("#idade").value=r.idade;$("#cidade").value=r.cidade;$("#nota").value=r.nota;$("#status").value=r.status;
+ }else{$("#title").textContent="Novo registro";$("#id").value=""}
+ $("#dialog").showModal();
+}
+
+$("#new").onclick=()=>openForm();
+$("#close").onclick=$("#cancel").onclick=()=>$("#dialog").close();
+$("#search").oninput=render;
+
+$("#form").onsubmit=e=>{
+ e.preventDefault();
+ const r={nome:$("#nome").value.trim(),idade:Number($("#idade").value),cidade:$("#cidade").value.trim(),nota:Number($("#nota").value),status:$("#status").value};
+ const errors=validate(r);if(errors.length)return msg(errors.join(" · "));
+ if(state.editing){const i=state.records.findIndex(x=>x.id===state.editing);state.records[i]={id:state.editing,...r};msg("Registro atualizado.",true)}
+ else{r.id=state.records.length?Math.max(...state.records.map(x=>x.id))+1:1;state.records.push(r);msg("Registro criado.",true)}
+ $("#dialog").close();render();
+};
+
+$("#tbody").onclick=e=>{
+ const edit=e.target.dataset.edit, del=e.target.dataset.del;
+ if(edit)openForm(Number(edit));
+ if(del){const r=state.records.find(x=>x.id===Number(del));if(r&&confirm("Excluir "+r.nome+"?")){state.records=state.records.filter(x=>x.id!==r.id);render();msg("Registro excluído.",true)}}
+};
+
+$("#treat").onclick=()=>{
+ let valid=0,invalid=0,details=[];
+ state.records=state.records.map((r,i)=>{
+   const normalized={...r,nome:r.nome.trim(),cidade:r.cidade.trim(),nota:Number(r.nota),idade:Number(r.idade)};
+   const errors=validate(normalized);
+   if(errors.length){invalid++;details.push("Linha "+(i+1)+": "+errors.join(", "));return normalized}
+   valid++;return normalized;
+ });
+ const total=state.records.length,q=total?Math.round(valid/total*100):100;
+ $("#quality").textContent=q+"%";
+ $("#qualityBox").innerHTML=`<span class="icon">${invalid?"!":"✓"}</span><div><b>${valid} válidos · ${invalid} inválidos</b><small class="muted">${q}% de aproveitamento após a validação.</small></div>`;
+ render();msg(invalid?details.join(" | "):"Tratamento concluído: todos os registros estão válidos.",!invalid);
+};
+
+function csvEscape(v){return '"'+String(v??"").replaceAll('"','""')+'"'}
+$("#export").onclick=()=>{
+ const h=["nome","idade","cidade","nota","status"];
+ const csv="\\uFEFF"+[h.join(","),...state.records.map(r=>h.map(k=>csvEscape(r[k])).join(","))].join("\\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="datalab-registros.csv";a.click();
+};
+
+function parseCSV(line){
+ const out=[];let cur="",q=false;
+ for(let i=0;i<line.length;i++){const c=line[i],n=line[i+1];if(c=='"'&&q&&n=='"'){cur+='"';i++}else if(c=='"')q=!q;else if(c==","&&!q){out.push(cur);cur=""}else cur+=c}out.push(cur);return out;
+}
+$("#csv").onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{
+  const lines=(await f.text()).split(/\\r?\\n/).filter(Boolean),heads=parseCSV(lines[0]).map(x=>x.trim().toLowerCase());
+  const need=["nome","idade","cidade","nota","status"];
+  if(!need.every(x=>heads.includes(x)))throw Error("CSV precisa ter: nome, idade, cidade, nota, status.");
+  let count=0;
+  for(const line of lines.slice(1)){
+   const v=parseCSV(line),o=Object.fromEntries(heads.map((h,i)=>[h,v[i]??""]));
+   const r={nome:o.nome,idade:Number(o.idade),cidade:o.cidade,nota:Number(o.nota),status:o.status||"Ativo"};
+   if(!validate(r).length){r.id=state.records.length?Math.max(...state.records.map(x=>x.id))+1:1;state.records.push(r);count++}
+  }
+  render();msg(count+" registro(s) importado(s).",true);
+ }catch(err){msg(err.message)}finally{e.target.value=""}
+};
+
+$("#refresh").onclick=()=>{render();msg("Dados atualizados.",true)};
+render();
+</script>
+</body>
+</html>
